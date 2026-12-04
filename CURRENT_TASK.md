@@ -96,7 +96,7 @@ La conexión a PostgreSQL se configura en el servidor con la variable `Connectio
 
 # Asuntos por resolver
 
-- Publicar los pedidos de clientes en la web y configurar `Push__PublicWebUrl` en el servidor. La API ya está publicada.
+- Configurar `Push__PublicWebUrl` en el servidor para que la app muestre el link. La API y la web ya están publicadas.
 - Crear el proyecto de Firebase y comprobar un aviso enviado por la API con la app cerrada.
 - Probar el registro, el inicio de sesión, el inventario, las compras y las ventas con una cuenta real en la API publicada.
 - Repetir las pruebas en un teléfono físico.

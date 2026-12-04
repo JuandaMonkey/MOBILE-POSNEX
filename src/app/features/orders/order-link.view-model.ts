@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { describeError } from '../../core/api-error';
+import { qrImage } from '../../core/qr';
 import { CustomerOrderRepository } from '../../data/customer-order.repository';
 import { OrderLink } from '../../models/customer-order.model';
 import { SessionService } from '../../services/session.service';
@@ -19,6 +20,7 @@ export class OrderLinkViewModel {
   readonly error = signal('');
   readonly message = signal('');
   readonly exists = computed(() => !!this.link()?.code);
+  readonly qr = computed(() => { const url = this.link()?.url; return url ? qrImage(url) : null; });
 
   load(): void {
     this.loading.set(true);

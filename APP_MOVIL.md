@@ -46,7 +46,7 @@ Se definió Uber Direct para las entregas. **Todavía no está implementada.** L
 | Con Firebase configurado | La API lo envía por Firebase Cloud Messaging, aunque la app esté cerrada. |
 | Sin Firebase | La app consulta los pedidos cada 15 segundos y avisa solo mientras está abierta en un negocio. |
 
-Para activar Firebase:
+El proyecto de Firebase es `posnex-b4d3f` y el servidor publicado ya tiene su cuenta de servicio. Para activarlo en otra computadora o en otro proyecto:
 
 1. Crear un proyecto en [Firebase](https://console.firebase.google.com) y registrar una app Android con el identificador `mx.posnex.movil`.
 2. Descargar `google-services.json` y guardarlo en `android/app/`. No se sube a git.
@@ -93,5 +93,5 @@ Resultado: `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Antes de publicar la versión final
 
-- Configurar Firebase y probar un aviso con la app cerrada.
+- Probar un aviso con la app cerrada usando una cuenta real y la API publicada.
 - Generar un APK `release` firmado con una llave propia. La llave no se sube a git.

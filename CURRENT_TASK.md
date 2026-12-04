@@ -96,11 +96,10 @@ La conexión a PostgreSQL se configura en el servidor con la variable `Connectio
 
 # Asuntos por resolver
 
-- Configurar `Push__PublicWebUrl` en el servidor para que la app muestre el link. La API y la web ya están publicadas.
-- Crear el proyecto de Firebase y comprobar un aviso enviado por la API con la app cerrada.
+- Hacer un pedido con una cuenta real en la API publicada y comprobar que el aviso llega con la app cerrada. El servidor ya tiene `Push__PublicWebUrl` y la cuenta de servicio de Firebase.
 - Probar el registro, el inicio de sesión, el inventario, las compras y las ventas con una cuenta real en la API publicada.
 - Repetir las pruebas en un teléfono físico.
 - Comprobar CA01 en 360, 390 y 430 px.
 - Implementar Uber Direct en un incremento posterior.
 
-Inventario, compras, ventas y pedidos (CA11 a CA20) se probaron en emuladores con una API y una base de datos locales de prueba. Las capturas están en la carpeta `evidencia`. Una función sin comprobar se mantiene como pendiente.
+Inventario, compras, ventas y pedidos (CA11 a CA20) se probaron en emuladores con una API y una base de datos locales de prueba. Las capturas están en la carpeta `evidencia`. El aviso con la app cerrada se probó con el proyecto real de Firebase: llegó al emulador y al tocarlo abrió el pedido después de iniciar sesión. Una función sin comprobar se mantiene como pendiente.

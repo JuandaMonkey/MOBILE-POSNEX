@@ -1,12 +1,13 @@
 {
   "name": "posnex-movil",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "android:sync": "ng build && cap sync android",
+    "check:mvvm": "node scripts/check-mvvm.mjs",
+    "android:sync": "npm run check:mvvm && ng build && cap sync android",
     "android:open": "cap open android"
   },
   "prettier": {

@@ -3,7 +3,7 @@
 
 POSNEX es un sistema pensado para micro y pequeños negocios, como tiendas, perfumerías y restaurantes. Buscamos que un dueño pueda administrar su comercio desde un celular sin depender de una computadora todo el tiempo.
 
-Más adelante se podrían agregar ventas, inventario y herramientas diferentes para cada giro, pero primero necesitamos una cuenta y un negocio bien registrados.
+La app empezó con la cuenta y el negocio. Ahora también maneja inventario, compras a proveedores y ventas. Más adelante se podrían agregar herramientas diferentes para cada giro.
 
 La base de trabajo descrita para el proyecto utiliza:
 
@@ -18,7 +18,7 @@ En este incremento nos enfocaremos en que la interfaz sea cómoda en un teléfon
 
 # Objetivo y usuarios
 
-**Objetivo:** completar y comprobar el flujo de registro de usuario, inicio de sesión, alta de negocio y consulta posterior del negocio desde una pantalla móvil.
+**Objetivo:** completar y comprobar desde el celular el registro, el inicio de sesión, el alta de negocio y el control de su inventario, sus compras y sus ventas.
 
 **Usuario principal:** propietario de un negocio que entra desde su teléfono. Debe poder llenar los formularios, identificar errores y regresar a su información sin volver a registrar el comercio.
 
@@ -30,7 +30,10 @@ En este incremento nos enfocaremos en que la interfaz sea cómoda en un teléfon
 4. Un formulario no debe mostrar que guardó correctamente hasta recibir confirmación del servidor.
 5. Los campos obligatorios deben validarse y los errores deben explicarse en la pantalla.
 6. Las credenciales y cadenas de conexión no se suben al repositorio ni aparecen en capturas.
-7. Los datos simulados pueden usarse para diseñar pantallas, pero no cuentan como evidencia de persistencia real.
+7. Las existencias solo cambian con movimientos, compras y ventas, y la API calcula el resultado.
+8. Una compra registrada no se borra: se cancela y queda en el historial.
+9. Reintentar una compra o una venta no debe duplicarla.
+10. Los datos simulados pueden usarse para diseñar pantallas, pero no cuentan como evidencia de persistencia real.
 
 # Decisiones aprobadas y pendientes
 
@@ -38,7 +41,8 @@ En este incremento nos enfocaremos en que la interfaz sea cómoda en un teléfon
 |---|---|---|
 | **Aprobada para el incremento** | Priorizar registro, inicio de sesión y creación de negocio desde el celular. | Es la base necesaria antes de agregar módulos de ventas. |
 | **Aprobada para el incremento** | Crear una app Android con Ionic y Capacitor, y reutilizar la API existente. | Se puede instalar y usar la cámara. La web y la app comparten cuentas y datos. |
-| **Aprobada para el incremento** | Usar MVVM y repositorios en la app. | Separa las pantallas, su lógica y las llamadas a la API. |
+| **Aprobada para el incremento** | Usar MVVM y repositorios en la app. | Separa las pantallas, su lógica y las llamadas a la API. `npm run check:mvvm` lo comprueba. |
+| **Aprobada para el incremento** | Agregar inventario, compras a proveedores y ventas. | Son las tareas diarias mínimas del negocio. |
 | **Aprobada, sin implementar** | Usar Uber Direct como API de terceros para las entregas. | Se conectará desde el backend para no exponer credenciales en el teléfono. |
 | **Aprobada para el incremento** | Comprobar persistencia y permisos con datos reales. | La pantalla por sí sola no demuestra que el negocio quedó guardado. |
 | **Confirmada en código** | Contratos, nombres de rutas y campos exactos de registro, sesión y negocio. | Se tomaron del backend y están resumidos en [CURRENT_TASK.md](CURRENT_TASK.md). |

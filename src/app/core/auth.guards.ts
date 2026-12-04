@@ -10,3 +10,9 @@ export const requireBusiness: CanActivateFn = () => {
   if (!session.isAuthenticated()) return inject(Router).parseUrl('/login');
   return !!session.business() || inject(Router).parseUrl('/businesses');
 };
+
+/** La API solo registra ventas en negocios de comercio; los restaurantes usan comandas. */
+export const requireStore: CanActivateFn = () => {
+  const business = inject(SessionService).business();
+  return business?.type === 'Ecommerce' || inject(Router).parseUrl(business ? '/business/inventory' : '/businesses');
+};

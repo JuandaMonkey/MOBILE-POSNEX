@@ -24,8 +24,8 @@ export class BusinessesViewModel {
     });
   }
 
-  open(business: Business): void { this.session.business.set(business); this.router.navigateByUrl('/products'); }
+  open(business: Business): void { this.session.business.set(business); this.router.navigateByUrl('/business/inventory'); }
   create(): void { this.router.navigateByUrl('/businesses/new'); }
   showPermissions(): void { this.router.navigateByUrl('/permissions'); }
-  logout(): void { this.session.close(); this.router.navigateByUrl('/login', { replaceUrl: true }); }
+  logout(): void { this.session.close(); }
 }

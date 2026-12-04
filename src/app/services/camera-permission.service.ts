@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, NgZone, signal } from '@angular/core';
+import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { BarcodeScanner } from '@capacitor-mlkit/barcode-scanning';
 
@@ -7,7 +8,13 @@ export type CameraState = 'unknown' | 'prompt' | 'granted' | 'denied' | 'unavail
 
 @Injectable({ providedIn: 'root' })
 export class CameraPermissionService {
+  private readonly zone = inject(NgZone);
   readonly state = signal<CameraState>('unknown');
+
+  constructor() {
+    // Al volver de los ajustes del teléfono el permiso pudo cambiar.
+    void App.addListener('resume', () => this.zone.run(() => void this.refresh()));
+  }
 
   async refresh(): Promise<CameraState> {
     return this.update(async () => (await BarcodeScanner.checkPermissions()).camera);

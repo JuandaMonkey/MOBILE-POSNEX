@@ -10,12 +10,24 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 })
 export class App {
   constructor() {
-    if (!Capacitor.isNativePlatform()) return;
-    // Iconos claros sobre la barra oscura; el login tiene fondo claro y los necesita oscuros.
     inject(Router).events.subscribe(event => {
       if (!(event instanceof NavigationEnd)) return;
-      const style = event.urlAfterRedirects.startsWith('/login') ? SystemBarsStyle.Light : SystemBarsStyle.Dark;
-      void SystemBars.setStyle({ style, bar: SystemBarType.StatusBar });
+      const login = event.urlAfterRedirects.startsWith('/login');
+      if (login) this.closeOverlays();
+      if (Capacitor.isNativePlatform()) this.styleStatusBar(login);
     });
+  }
+
+  /** Si la sesión vence con una ventana o un aviso abierto, no debe quedarse sobre el inicio de sesión. */
+  private closeOverlays(): void {
+    document.querySelectorAll('ion-modal').forEach(modal => { modal.canDismiss = true; void modal.dismiss(); });
+    document.querySelectorAll<HTMLIonAlertElement | HTMLIonActionSheetElement>('ion-alert, ion-action-sheet').forEach(overlay => void overlay.dismiss());
+  }
+
+  /** Iconos claros sobre la barra oscura; el login tiene fondo claro y los necesita oscuros. */
+  private styleStatusBar(login: boolean): void {
+    // Un WebView antiguo deja la barra de estado fuera de la app, siempre con fondo claro.
+    const behindBar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')) > 0;
+    void SystemBars.setStyle({ style: login || !behindBar ? SystemBarsStyle.Light : SystemBarsStyle.Dark, bar: SystemBarType.StatusBar });
   }
 }

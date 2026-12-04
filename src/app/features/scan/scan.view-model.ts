@@ -1,11 +1,11 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import { BarcodeScannerService } from '../../services/barcode-scanner.service';
+import { ScanFlowService } from '../../services/scan-flow.service';
 
 @Injectable()
 export class ScanViewModel {
   private readonly scanner = inject(BarcodeScannerService);
-  private readonly router = inject(Router);
+  private readonly flow = inject(ScanFlowService);
   private active = false;
   readonly error = signal('');
 
@@ -23,12 +23,13 @@ export class ScanViewModel {
 
   async stop(): Promise<void> {
     this.active = false;
+    this.flow.finish();
     await this.scanner.stop();
   }
 
   close(code?: string): void {
     if (!this.active) return;
     this.active = false;
-    this.router.navigate(['/products'], { queryParams: code ? { code } : {}, replaceUrl: true });
+    this.flow.close(code);
   }
 }

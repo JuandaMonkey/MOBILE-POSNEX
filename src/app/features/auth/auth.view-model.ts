@@ -2,6 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { switchMap } from 'rxjs';
 import { describeError, errorCodes, errorDetail, errorStatus } from '../../core/api-error';
 import { AuthRepository } from '../../data/auth.repository';
+import { PASSWORD_HINT, passwordProblem } from '../../models/auth.model';
 import { SessionService } from '../../services/session.service';
 
 @Injectable()
@@ -14,6 +15,7 @@ export class AuthViewModel {
   readonly registering = signal(false);
   readonly busy = signal(false);
   readonly error = signal('');
+  readonly passwordHint = computed(() => this.registering() ? PASSWORD_HINT : '');
   readonly action = computed(() => this.registering() ? 'Crear cuenta' : 'Iniciar sesión');
 
   toggleMode(): void {
@@ -26,6 +28,9 @@ export class AuthViewModel {
     const credentials = { email: this.email().trim(), password: this.password() };
     if (!/^[^\s@]+@[^\s@]+$/.test(credentials.email)) { this.error.set('Escribe un correo válido.'); return; }
     if (!credentials.password) { this.error.set('Escribe tu contraseña.'); return; }
+    // Al iniciar sesión no se revisa: las cuentas anteriores a esta regla siguen siendo válidas.
+    const problem = this.registering() ? passwordProblem(credentials.password) : '';
+    if (problem) { this.error.set(problem); return; }
     this.error.set('');
     this.busy.set(true);
     const login = this.auth.login(credentials);
@@ -50,6 +55,7 @@ export class AuthViewModel {
     const codes = errorCodes(error);
     if (codes.some(code => code.startsWith('Duplicate'))) return 'Ese correo ya tiene una cuenta. Inicia sesión.';
     if (codes.includes('InvalidEmail')) return 'El correo no es válido.';
+    if (codes.some(code => code.startsWith('Password'))) return PASSWORD_HINT;
     return describeError(error, this.registering() ? 'No se pudo crear la cuenta.' : 'No se pudo iniciar sesión.');
   }
 }

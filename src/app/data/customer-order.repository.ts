@@ -1,0 +1,22 @@
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { CustomerOrder, OrderAction, OrderLink } from '../models/customer-order.model';
+import { businessUrl } from './business-url';
+
+@Injectable({ providedIn: 'root' })
+export class CustomerOrderRepository {
+  private readonly http = inject(HttpClient);
+
+  list(businessId: string): Observable<CustomerOrder[]> { return this.http.get<CustomerOrder[]>(businessUrl(businessId, 'customer-orders')); }
+  get(businessId: string, id: string): Observable<CustomerOrder> { return this.http.get<CustomerOrder>(businessUrl(businessId, 'customer-orders', id)); }
+  /** Repetir una acción ya aplicada devuelve el pedido sin cambiarlo. */
+  change(businessId: string, id: string, action: OrderAction): Observable<CustomerOrder> {
+    return this.http.post<CustomerOrder>(businessUrl(businessId, 'customer-orders', id, action), {});
+  }
+
+  getLink(businessId: string): Observable<OrderLink> { return this.http.get<OrderLink>(businessUrl(businessId, 'order-link')); }
+  /** Genera un link nuevo; el anterior deja de funcionar. */
+  createLink(businessId: string): Observable<OrderLink> { return this.http.post<OrderLink>(businessUrl(businessId, 'order-link'), {}); }
+  deleteLink(businessId: string): Observable<unknown> { return this.http.delete(businessUrl(businessId, 'order-link')); }
+}

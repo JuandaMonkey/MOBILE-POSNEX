@@ -14,6 +14,9 @@ Como dueño de un negocio, quiero crear mi cuenta, registrar mi comercio y contr
 - Registrar entradas y salidas de existencias y consultar su historial.
 - Registrar, consultar, corregir y cancelar compras a proveedores.
 - Registrar y consultar ventas en negocios de comercio.
+- Generar, compartir, reemplazar y desactivar un link para que los clientes pidan como invitados.
+- Aceptar, rechazar, cancelar y cobrar esos pedidos, con una entrega simulada.
+- Avisar con una notificación cuando llega un pedido.
 - Generar un APK de prueba.
 - Probar que una segunda cuenta no pueda consultar el negocio de la primera.
 - Guardar evidencia de pruebas, cambios y errores corregidos.
@@ -27,7 +30,7 @@ No desarrollaremos en este incremento:
 - Caja.
 - Tickets.
 - Cobro real con tarjeta o transferencia. La app solo registra la forma de pago.
-- Entregas.
+- Entregas reales. La que se muestra es una simulación.
 - Integración con Uber Direct, elegida como API de terceros pero todavía sin implementar.
 - Personalización avanzada por giro.
 - Sincronización sin Internet.
@@ -55,6 +58,10 @@ Estas funciones pueden retomarse cuando el flujo básico sea estable.
 | **CA14** | Una venta descuenta existencias y no permite vender más de lo disponible. | Escribir una cantidad mayor que la disponible. |
 | **CA15** | Reintentar tras perder la conexión no duplica compras ni ventas. | Perder la respuesta del servidor y volver a enviar. |
 | **CA16** | Cada capa respeta MVVM. | Ejecutar `npm run check:mvvm`. |
+| **CA17** | Un cliente sin cuenta puede pedir con el link, y un link desactivado deja de funcionar. | Abrir el link, hacer un pedido, desactivarlo y volver a abrirlo. |
+| **CA18** | Aceptar un pedido descuenta existencias, y no se puede aceptar si no alcanzan. | Comparar existencias antes y después; repetir con un producto agotado. |
+| **CA19** | Al tocar la notificación se abre el pedido, aunque la app esté cerrada. | Hacer un pedido, cerrar la app, tocar el aviso e iniciar sesión. |
+| **CA20** | Sin el permiso de notificaciones la app sigue funcionando. | Negar el permiso y revisar la pestaña Pedidos. |
 
 ### Prueba principal
 
@@ -77,8 +84,11 @@ La app usa `https://back-end-posnex-production.up.railway.app/api/v1`.
 | Existencias | `GET`, `POST` en `/businesses/{id}/products/{productId}/stock-movements` | `type`, `quantity`, `note`, `clientRequestId` |
 | Compras | `GET`, `POST` en `/businesses/{id}/purchases`; `GET`, `PUT` en `/purchases/{purchaseId}`; `POST` en `/purchases/{purchaseId}/cancel` | `supplierName`, `note`, `items`, `clientRequestId` |
 | Ventas | `GET`, `POST` en `/businesses/{id}/sales` | `items`, `payments`, `discount`, `clientRequestId` |
+| Link para pedir | `GET`, `POST`, `DELETE` en `/businesses/{id}/order-link` | Ninguno |
+| Pedidos | `GET` en `/businesses/{id}/customer-orders` y `/customer-orders/{orderId}`; `POST` en `/customer-orders/{orderId}/accept`, `/cancel` y `/complete` | Ninguno |
+| Avisos | `POST /push/devices`, `POST /push/unregister` | Identificador del teléfono en Firebase |
 
-Las rutas que empiezan con `/products/`, `/categories/` y `/purchases/` van después de `/businesses/{id}`.
+Las rutas que empiezan con `/products/`, `/categories/`, `/purchases/` y `/customer-orders/` van después de `/businesses/{id}`.
 
 El inicio de sesión devuelve un token. Todas las rutas de negocios lo reciben en el encabezado `Authorization: Bearer`.
 
@@ -86,9 +96,11 @@ La conexión a PostgreSQL se configura en el servidor con la variable `Connectio
 
 # Asuntos por resolver
 
+- Publicar los pedidos de clientes en la API y en la web.
+- Crear el proyecto de Firebase y comprobar un aviso enviado por la API con la app cerrada.
 - Probar el registro, el inicio de sesión, el inventario, las compras y las ventas con una cuenta real en la API publicada.
 - Repetir las pruebas en un teléfono físico.
 - Comprobar CA01 en 360, 390 y 430 px.
 - Implementar Uber Direct en un incremento posterior.
 
-Inventario, compras y ventas (CA11 a CA15) se probaron en emuladores con una API y una base de datos locales de prueba. Las capturas están en la carpeta `evidencia`. Una función sin comprobar se mantiene como pendiente.
+Inventario, compras, ventas y pedidos (CA11 a CA20) se probaron en emuladores con una API y una base de datos locales de prueba. Las capturas están en la carpeta `evidencia`. Una función sin comprobar se mantiene como pendiente.

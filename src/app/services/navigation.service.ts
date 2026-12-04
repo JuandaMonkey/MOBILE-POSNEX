@@ -9,4 +9,10 @@ export class NavigationService {
   async back(): Promise<void> {
     if (!await this.navigation.pop()) await this.navigation.navigateBack('/businesses');
   }
+
+  /** `restart` descarta las pantallas abiertas, porque eran de otro negocio. */
+  async openOrder(id: string, restart = false): Promise<void> {
+    if (restart) await this.navigation.navigateRoot('/business/orders');
+    await this.navigation.navigateForward(['/orders', id]);
+  }
 }

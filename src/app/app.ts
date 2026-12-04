@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { OrderAlertsService } from './services/order-alerts.service';
 
 @Component({
   selector: 'app-root',
@@ -10,6 +11,8 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 })
 export class App {
   constructor() {
+    // Debe existir desde el arranque: la app pudo abrirse al tocar un aviso.
+    inject(OrderAlertsService);
     inject(Router).events.subscribe(event => {
       if (!(event instanceof NavigationEnd)) return;
       const login = event.urlAfterRedirects.startsWith('/login');

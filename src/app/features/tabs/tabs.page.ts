@@ -1,11 +1,11 @@
 import { Component, inject, viewChild } from '@angular/core';
-import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular/standalone';
+import { IonBadge, IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { cartOutline, cubeOutline, receiptOutline } from 'ionicons/icons';
+import { bagHandleOutline, cartOutline, cubeOutline, receiptOutline } from 'ionicons/icons';
 import { TabsViewModel } from './tabs.view-model';
 
 @Component({
-  imports: [IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs],
+  imports: [IonBadge, IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs],
   providers: [TabsViewModel],
   template: `
     <ion-tabs>
@@ -15,6 +15,10 @@ import { TabsViewModel } from './tabs.view-model';
         @if (vm.sells()) {
           <ion-tab-button tab="sales" href="/business/sales"><ion-icon name="receipt-outline" /><ion-label>Ventas</ion-label></ion-tab-button>
         }
+        <ion-tab-button tab="orders" href="/business/orders">
+          <ion-icon name="bag-handle-outline" /><ion-label>Pedidos</ion-label>
+          @if (vm.pendingOrders()) { <ion-badge color="danger" [attr.aria-label]="vm.pendingOrders() + ' por aceptar'">{{ vm.pendingOrders() }}</ion-badge> }
+        </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>`
 })
@@ -23,7 +27,7 @@ export class TabsPage {
   private readonly tabs = viewChild.required(IonTabs);
   private left = false;
 
-  constructor() { addIcons({ cartOutline, cubeOutline, receiptOutline }); }
+  constructor() { addIcons({ bagHandleOutline, cartOutline, cubeOutline, receiptOutline }); }
 
   ionViewDidLeave(): void { this.left = true; }
 

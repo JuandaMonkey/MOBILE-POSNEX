@@ -8,6 +8,8 @@ Incluye:
 - **Inventario:** alta, consulta, edición y eliminación de productos y categorías; entradas, salidas e historial de existencias; aviso de pocas existencias.
 - **Compras a proveedores:** registrar, consultar, corregir proveedor o nota y cancelar. Al registrar suben las existencias y se actualiza el costo; al cancelar se restan.
 - **Ventas:** registrar y consultar ventas en negocios de comercio. Los restaurantes usan comandas en la web, por eso no ven esta pestaña.
+- **Pedidos de clientes:** generar y compartir un link con el menú; ver, aceptar, rechazar, cancelar y cobrar los pedidos que llegan. El cliente pide como invitado desde la web.
+- **Notificaciones:** aviso cuando un cliente hace un pedido. Al tocarlo se abre ese pedido.
 - **Cámara:** lectura de códigos de barras para buscar, dar de alta, comprar o vender.
 
 ## Arquitectura: MVVM
@@ -17,7 +19,7 @@ Incluye:
 | View | `src/app/features/**/*.page.ts` y `*.component.ts` | Pantalla, avisos y eventos. No llama a la API ni a los servicios. |
 | ViewModel | `src/app/features/**/*.view-model.ts` | Estado de la pantalla (signals), validaciones y mensajes. No usa componentes de Ionic ni HTTP. |
 | Model | `src/app/models`, `src/app/data` | Tipos de datos y repositorios que consumen la API. |
-| Servicios | `src/app/services` | Sesión, navegación, permiso de cámara y lector de códigos. |
+| Servicios | `src/app/services` | Sesión, navegación, permisos, lector de códigos, notificaciones y consulta periódica de pedidos. |
 | Núcleo | `src/app/core` | Dirección de la API, guardas, interceptores, errores y lectura de importes y cantidades. |
 
 La pantalla lee el ViewModel, el ViewModel usa un repositorio y solo el repositorio conoce las rutas de la API.
@@ -30,11 +32,28 @@ La pantalla lee el ViewModel, el ViewModel usa un repositorio y solo el reposito
 - Si la sesión vence o se cierra, se destruyen las pantallas con datos y se regresa al inicio de sesión.
 - La app valida los datos, pero la API decide: comprueba al dueño del negocio, las existencias y los totales.
 - Compras, ventas, movimientos y altas de producto llevan un identificador de solicitud. Si se pierde la respuesta y se reintenta, no se duplican.
+- Las notificaciones no llevan nombre, teléfono ni dirección del cliente. Al cerrar sesión, el teléfono deja de recibirlas.
 - Solo se permiten conexiones HTTPS, no hay copias de seguridad automáticas y Capacitor no escribe registros en el teléfono.
 
 ## API de terceros
 
-Se definió Uber Direct para las entregas. **Todavía no está implementada en la app.** Cuando se integre, las llamadas y los secretos se quedarán en el backend.
+Se definió Uber Direct para las entregas. **Todavía no está implementada.** La app muestra una entrega simulada que calcula la API de POSNEX y que siempre se identifica como simulada: no se envía nada a Uber. Cuando se integre, las llamadas y los secretos se quedarán en el backend.
+
+## Notificaciones
+
+| Situación | Cómo llega el aviso |
+|---|---|
+| Con Firebase configurado | La API lo envía por Firebase Cloud Messaging, aunque la app esté cerrada. |
+| Sin Firebase | La app consulta los pedidos cada 15 segundos y avisa solo mientras está abierta en un negocio. |
+
+Para activar Firebase:
+
+1. Crear un proyecto en [Firebase](https://console.firebase.google.com) y registrar una app Android con el identificador `mx.posnex.movil`.
+2. Descargar `google-services.json` y guardarlo en `android/app/`. No se sube a git.
+3. Generar el APK otra vez.
+4. Guardar la cuenta de servicio en la variable `Push__FirebaseServiceAccountJson` del servidor. Es secreta y nunca va en la app.
+
+El link para pedir usa la dirección de la web que está en la variable `Push__PublicWebUrl` del servidor.
 
 ## Instalar en un celular o emulador
 
@@ -67,10 +86,12 @@ Resultado: `android/app/build/outputs/apk/debug/app-debug.apk`.
 | Permiso | Uso | Si se niega |
 |---|---|---|
 | `INTERNET` | Comunicación con la API. Se concede al instalar. | No aplica |
+| `POST_NOTIFICATIONS` | Avisar de pedidos nuevos. Se pide al tocar Activar en Pedidos o desde la pantalla Permisos. Antes de Android 13 se concede al instalar. | Los pedidos se revisan en la pestaña Pedidos |
 | `CAMERA` | Leer códigos de barras. Se pide al tocar Escanear. | Se escribe el código a mano o se abre Ajustes |
 
-`ACCESS_NETWORK_STATE` también aparece en el APK: lo agregan las dependencias y no muestra aviso.
+`ACCESS_NETWORK_STATE`, `WAKE_LOCK` y `com.google.android.c2dm.permission.RECEIVE` también aparecen en el APK. Los agregan las dependencias, los dos últimos para recibir notificaciones, y no muestran aviso.
 
 ## Antes de publicar la versión final
 
+- Configurar Firebase y probar un aviso con la app cerrada.
 - Generar un APK `release` firmado con una llave propia. La llave no se sube a git.

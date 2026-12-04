@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="false"
@@ -35,6 +35,9 @@
         </provider>
         <!-- Modelo de lectura de códigos de barras de Google ML Kit. -->
         <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui" />
+        <!-- El teléfono se registra en Firebase solo después de iniciar sesión y aceptar los avisos. -->
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_posnex" />
     </application>
 
     <!-- Permissions -->
@@ -43,4 +46,9 @@
     <!-- Opcional: solo para leer códigos de barras. Se solicita al tocar Escanear. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Opcional: avisos de pedidos nuevos. Se solicita al tocar Activar en Pedidos o en la pantalla Permisos. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Los agrega el plugin de avisos locales para programar alarmas, que POSNEX no usa. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
 </manifest>

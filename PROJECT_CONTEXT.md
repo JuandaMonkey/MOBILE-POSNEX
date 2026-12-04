@@ -3,7 +3,7 @@
 
 POSNEX es un sistema pensado para micro y pequeños negocios, como tiendas, perfumerías y restaurantes. Buscamos que un dueño pueda administrar su comercio desde un celular sin depender de una computadora todo el tiempo.
 
-La app empezó con la cuenta y el negocio. Ahora también maneja inventario, compras a proveedores y ventas. Más adelante se podrían agregar herramientas diferentes para cada giro.
+La app empezó con la cuenta y el negocio. Ahora también maneja inventario, compras a proveedores, ventas y los pedidos que hacen los clientes con un link. Más adelante se podrían agregar herramientas diferentes para cada giro.
 
 La base de trabajo descrita para el proyecto utiliza:
 
@@ -43,6 +43,8 @@ En este incremento nos enfocaremos en que la interfaz sea cómoda en un teléfon
 | **Aprobada para el incremento** | Crear una app Android con Ionic y Capacitor, y reutilizar la API existente. | Se puede instalar y usar la cámara. La web y la app comparten cuentas y datos. |
 | **Aprobada para el incremento** | Usar MVVM y repositorios en la app. | Separa las pantallas, su lógica y las llamadas a la API. `npm run check:mvvm` lo comprueba. |
 | **Aprobada para el incremento** | Agregar inventario, compras a proveedores y ventas. | Son las tareas diarias mínimas del negocio. |
+| **Aprobada para el incremento** | Recibir pedidos de clientes invitados con un link y avisar con notificaciones. | El cliente no necesita cuenta ni instalar la app. La entrega es simulada y se identifica como tal. |
+| **Aprobada para el incremento** | Enviar los avisos con Firebase Cloud Messaging. | Es el servicio de Android para avisar con la app cerrada. Falta crear el proyecto. |
 | **Aprobada, sin implementar** | Usar Uber Direct como API de terceros para las entregas. | Se conectará desde el backend para no exponer credenciales en el teléfono. |
 | **Aprobada para el incremento** | Comprobar persistencia y permisos con datos reales. | La pantalla por sí sola no demuestra que el negocio quedó guardado. |
 | **Confirmada en código** | Contratos, nombres de rutas y campos exactos de registro, sesión y negocio. | Se tomaron del backend y están resumidos en [CURRENT_TASK.md](CURRENT_TASK.md). |

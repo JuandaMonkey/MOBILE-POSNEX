@@ -12,7 +12,8 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'inventory' },
       { path: 'inventory', loadComponent: () => import('./features/inventory/inventory.page').then(m => m.InventoryPage) },
       { path: 'purchases', loadComponent: () => import('./features/purchases/purchases.page').then(m => m.PurchasesPage) },
-      { path: 'sales', canActivate: [requireStore], loadComponent: () => import('./features/sales/sales.page').then(m => m.SalesPage) }
+      { path: 'sales', canActivate: [requireStore], loadComponent: () => import('./features/sales/sales.page').then(m => m.SalesPage) },
+      { path: 'orders', loadComponent: () => import('./features/orders/orders.page').then(m => m.OrdersPage) }
     ]
   },
   { path: 'products/new', canActivate: [requireBusiness], loadComponent: () => import('./features/inventory/product-form.page').then(m => m.ProductFormPage) },
@@ -22,6 +23,8 @@ export const routes: Routes = [
   { path: 'purchases/new', canActivate: [requireBusiness], loadComponent: () => import('./features/purchases/new-purchase.page').then(m => m.NewPurchasePage) },
   { path: 'purchases/:id', canActivate: [requireBusiness], loadComponent: () => import('./features/purchases/purchase-detail.page').then(m => m.PurchaseDetailPage) },
   { path: 'sales/new', canActivate: [requireStore], loadComponent: () => import('./features/sales/new-sale.page').then(m => m.NewSalePage) },
+  { path: 'orders/:id', canActivate: [requireBusiness], loadComponent: () => import('./features/orders/order-detail.page').then(m => m.OrderDetailPage) },
+  { path: 'order-link', canActivate: [requireBusiness], loadComponent: () => import('./features/orders/order-link.page').then(m => m.OrderLinkPage) },
   { path: 'scan', canActivate: [requireBusiness], loadComponent: () => import('./features/scan/scan.page').then(m => m.ScanPage) },
   { path: 'permissions', loadComponent: () => import('./features/permissions/permissions.page').then(m => m.PermissionsPage) },
   { path: '**', redirectTo: '' }

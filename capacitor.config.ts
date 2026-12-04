@@ -8,7 +8,10 @@ const config: CapacitorConfig = {
   loggingBehavior: 'none',
   plugins: {
     // Las llamadas a la API salen por HTTP nativo, así que no dependen de CORS.
-    CapacitorHttp: { enabled: true }
+    CapacitorHttp: { enabled: true },
+    // Con la app abierta el aviso también se muestra.
+    PushNotifications: { presentationOptions: ['badge', 'sound', 'alert'] },
+    LocalNotifications: { smallIcon: 'ic_stat_posnex' }
   }
 };
 

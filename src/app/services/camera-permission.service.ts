@@ -2,25 +2,24 @@ import { inject, Injectable, NgZone, signal } from '@angular/core';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { BarcodeScanner } from '@capacitor-mlkit/barcode-scanning';
+import { PermissionState } from '../models/permission.model';
 
-/** `unavailable`: no es la app instalada (navegador) o el dispositivo no tiene cámara compatible. */
-export type CameraState = 'unknown' | 'prompt' | 'granted' | 'denied' | 'unavailable';
 
 @Injectable({ providedIn: 'root' })
 export class CameraPermissionService {
   private readonly zone = inject(NgZone);
-  readonly state = signal<CameraState>('unknown');
+  readonly state = signal<PermissionState>('unknown');
 
   constructor() {
     // Al volver de los ajustes del teléfono el permiso pudo cambiar.
     void App.addListener('resume', () => this.zone.run(() => void this.refresh()));
   }
 
-  async refresh(): Promise<CameraState> {
+  async refresh(): Promise<PermissionState> {
     return this.update(async () => (await BarcodeScanner.checkPermissions()).camera);
   }
 
-  async request(): Promise<CameraState> {
+  async request(): Promise<PermissionState> {
     return this.update(async () => (await BarcodeScanner.requestPermissions()).camera);
   }
 
@@ -28,8 +27,8 @@ export class CameraPermissionService {
     await BarcodeScanner.openSettings();
   }
 
-  private async update(read: () => Promise<string>): Promise<CameraState> {
-    let next: CameraState = 'unavailable';
+  private async update(read: () => Promise<string>): Promise<PermissionState> {
+    let next: PermissionState = 'unavailable';
     if (Capacitor.isNativePlatform()) {
       try {
         if ((await BarcodeScanner.isSupported()).supported) {

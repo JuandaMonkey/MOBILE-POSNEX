@@ -86,7 +86,6 @@ La conexión a PostgreSQL se configura en el servidor con la variable `Connectio
 
 # Asuntos por resolver
 
-- Publicar el módulo de compras de la API y aplicar su migración `AddPurchases`. Hasta entonces la pestaña Compras muestra un error en la API publicada.
 - Probar el registro, el inicio de sesión, el inventario, las compras y las ventas con una cuenta real en la API publicada.
 - Repetir las pruebas en un teléfono físico.
 - Comprobar CA01 en 360, 390 y 430 px.

@@ -35,3 +35,9 @@ export function isActiveOrder(order: CustomerOrder): boolean {
 export function addressLine(address: DeliveryAddress): string {
   return [address.street, address.neighborhood, `${address.zipCode} ${address.city}`, address.state].filter(Boolean).join(', ');
 }
+
+/** Abre Google Maps en el punto marcado o, si el cliente no marcó ninguno, busca la dirección escrita. */
+export function mapUrl(address: DeliveryAddress): string {
+  const query = address.latitude != null && address.longitude != null ? `${address.latitude},${address.longitude}` : addressLine(address);
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}

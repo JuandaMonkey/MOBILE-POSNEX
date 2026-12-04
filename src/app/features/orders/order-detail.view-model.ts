@@ -2,7 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { describeError, errorStatus } from '../../core/api-error';
 import { CustomerOrderRepository } from '../../data/customer-order.repository';
-import { addressLine, CustomerOrder, DELIVERY_STAGE_LABELS, OrderAction, ORDER_STATUS_LABELS } from '../../models/customer-order.model';
+import { addressLine, mapUrl, CustomerOrder, DELIVERY_STAGE_LABELS, OrderAction, ORDER_STATUS_LABELS } from '../../models/customer-order.model';
 import { CustomerOrdersService } from '../../services/customer-orders.service';
 import { SessionService } from '../../services/session.service';
 
@@ -31,11 +31,7 @@ export class OrderDetailViewModel {
   readonly status = computed(() => { const order = this.order(); return order ? ORDER_STATUS_LABELS[order.status] : ''; });
   readonly address = computed(() => { const address = this.order()?.address; return address ? addressLine(address) : ''; });
   readonly delivery = computed(() => { const delivery = this.order()?.simulatedDelivery; return delivery ? DELIVERY_STAGE_LABELS[delivery.stage] : ''; });
-  readonly mapUrl = computed(() => {
-    const address = this.order()?.address;
-    if (address?.latitude == null || address.longitude == null) return '';
-    return `https://www.openstreetmap.org/?mlat=${address.latitude}&mlon=${address.longitude}#map=17/${address.latitude}/${address.longitude}`;
-  });
+  readonly mapUrl = computed(() => { const address = this.order()?.address; return address ? mapUrl(address) : ''; });
 
   load(): void {
     this.loadError.set('');

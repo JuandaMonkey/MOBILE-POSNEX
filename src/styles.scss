@@ -1,0 +1,33 @@
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+:root {
+  --ion-color-primary: #171614;
+  --ion-color-primary-rgb: 23, 22, 20;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #141311;
+  --ion-color-primary-tint: #2e2d2c;
+  --ion-background-color: #f8f7f4;
+  --ion-text-color: #25241f;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: #171614;
+  --ion-toolbar-color: #ffffff;
+  --posnex-muted: #6f6b63;
+}
+
+.state { padding: 48px 24px; text-align: center; color: var(--posnex-muted); }
+.state ion-icon { font-size: 40px; }
+.state h2 { color: var(--ion-text-color); font-size: 18px; }
+.error { color: #9d4538; padding: 0 16px; }
+.muted { color: var(--posnex-muted); }
+
+/* La cámara se dibuja detrás del WebView: mientras se escanea, todo fondo debe ser transparente. */
+html.scanning, html.scanning body, html.scanning ion-app, html.scanning ion-router-outlet {
+  background: transparent !important;
+  --ion-background-color: transparent;
+}

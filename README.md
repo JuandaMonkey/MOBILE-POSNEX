@@ -11,6 +11,10 @@ El proyecto se encuentra dividido en dos repositorios independientes:
 | Frontend | [FRONT-END-POSNEX](https://github.com/carlosmelendrez31/FRONT-END-POSNEX) |
 | Backend | [BACK-END-POSNEX](https://github.com/carlosmelendrez31/BACK-END-POSNEX) |
 
+### App Android
+
+Este repositorio contiene la app Android de POSNEX, hecha con Ionic, Angular y Capacitor. La arquitectura, la instalación y los permisos están en [APP_MOVIL.md](APP_MOVIL.md).
+
 ## 2. Requisitos previos
 
 Antes de ejecutar el proyecto, es necesario contar con las siguientes herramientas:

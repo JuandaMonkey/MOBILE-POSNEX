@@ -7,13 +7,14 @@ Más adelante se podrían agregar ventas, inventario y herramientas diferentes p
 
 La base de trabajo descrita para el proyecto utiliza:
 
-- **Angular 20** para la interfaz.
-- **ASP.NET Core** para la API.
-- **PostgreSQL** para almacenar datos.
+- **Ionic 8 con Angular 20** para la interfaz, con arquitectura MVVM.
+- **Capacitor 8** para generar la app Android y usar la cámara.
+- **ASP.NET Core** para la API, publicada en Railway.
+- **PostgreSQL** para almacenar datos, alojado en Neon.
 
 En este incremento nos enfocaremos en que la interfaz sea cómoda en un teléfono y que guarde la información mediante la API.
 
-> No se requiere generar una aplicación Android instalable para terminar esta tarea.
+> La entrega móvil es una app Android que se instala con un APK. La arquitectura y las instrucciones están en [APP_MOVIL.md](APP_MOVIL.md).
 
 # Objetivo y usuarios
 
@@ -36,15 +37,17 @@ En este incremento nos enfocaremos en que la interfaz sea cómoda en un teléfon
 | Estado | Decisión | Justificación o siguiente revisión |
 |---|---|---|
 | **Aprobada para el incremento** | Priorizar registro, inicio de sesión y creación de negocio desde el celular. | Es la base necesaria antes de agregar módulos de ventas. |
-| **Aprobada para el incremento** | Continuar con la interfaz Angular responsiva y reutilizar la API existente. | Permite probar el flujo sin mantener dos aplicaciones distintas. |
+| **Aprobada para el incremento** | Crear una app Android con Ionic y Capacitor, y reutilizar la API existente. | Se puede instalar y usar la cámara. La web y la app comparten cuentas y datos. |
+| **Aprobada para el incremento** | Usar MVVM y repositorios en la app. | Separa las pantallas, su lógica y las llamadas a la API. |
+| **Aprobada, sin implementar** | Usar Uber Direct como API de terceros para las entregas. | Se conectará desde el backend para no exponer credenciales en el teléfono. |
 | **Aprobada para el incremento** | Comprobar persistencia y permisos con datos reales. | La pantalla por sí sola no demuestra que el negocio quedó guardado. |
-| **Pendiente de confirmar en código** | Contratos, nombres de rutas y campos exactos de registro, sesión y negocio. | Se tomarán del backend antes de conectar los formularios. |
-| **Pendiente de confirmar en código** | Versión precisa de SDK, variables de entorno y configuración de la API. | Se documentarán al revisar el repositorio. |
-| **Pendiente de decisión futura** | App instalable, funcionamiento sin Internet y módulos por giro. | No forman parte de la entrega de este incremento. |
+| **Confirmada en código** | Contratos, nombres de rutas y campos exactos de registro, sesión y negocio. | Se tomaron del backend y están resumidos en [CURRENT_TASK.md](CURRENT_TASK.md). |
+| **Confirmada en código** | Herramientas para compilar y dirección de la API. | Están en [APP_MOVIL.md](APP_MOVIL.md). |
+| **Pendiente de decisión futura** | Funcionamiento sin Internet en la app y módulos por giro. | No forman parte de la entrega de este incremento. |
 
 # Restricciones
 
-- El incremento debe funcionar primero en el navegador de un teléfono o en las herramientas de vista móvil.
+- El incremento debe funcionar como app instalada en un teléfono o emulador con Android 7.0 o posterior.
 - No se deben inventar respuestas de API ni dar por terminada una pantalla que aún use datos locales simulados.
 - Las pruebas deben incluir al menos dos usuarios para comprobar que un negocio no aparece en cuentas ajenas.
 - La configuración para desarrollo no debe exponer secretos ni depender de una URL fija de `localhost` cuando se prueba con un celular físico.

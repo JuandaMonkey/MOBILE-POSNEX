@@ -1,6 +1,6 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { CustomerOrder, isActiveOrder, ORDER_STATUS_LABELS } from '../../models/customer-order.model';
+import { CustomerOrder, isActiveOrder, ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS } from '../../models/customer-order.model';
 import { CustomerOrdersService } from '../../services/customer-orders.service';
 import { NotificationsService } from '../../services/notifications.service';
 
@@ -31,5 +31,7 @@ export class OrdersViewModel {
 
   open(order: CustomerOrder): void { this.router.navigate(['/orders', order.id]); }
   showLink(): void { this.router.navigateByUrl('/order-link'); }
+  showSettings(): void { this.router.navigateByUrl('/payment-settings'); }
+  payment(order: CustomerOrder): string { return order.payment ? PAYMENT_STATUS_LABELS[order.payment.status] : ''; }
   status(order: CustomerOrder): string { return ORDER_STATUS_LABELS[order.status]; }
 }

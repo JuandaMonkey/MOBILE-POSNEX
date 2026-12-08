@@ -17,7 +17,7 @@ export class App {
       if (!(event instanceof NavigationEnd)) return;
       const login = event.urlAfterRedirects.startsWith('/login');
       if (login) this.closeOverlays();
-      if (Capacitor.isNativePlatform()) this.styleStatusBar(login);
+      if (Capacitor.isNativePlatform()) this.styleStatusBar();
     });
   }
 
@@ -27,10 +27,8 @@ export class App {
     document.querySelectorAll<HTMLIonAlertElement | HTMLIonActionSheetElement>('ion-alert, ion-action-sheet').forEach(overlay => void overlay.dismiss());
   }
 
-  /** Iconos claros sobre la barra oscura; el login tiene fondo claro y los necesita oscuros. */
-  private styleStatusBar(login: boolean): void {
-    // Un WebView antiguo deja la barra de estado fuera de la app, siempre con fondo claro.
-    const behindBar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')) > 0;
-    void SystemBars.setStyle({ style: login || !behindBar ? SystemBarsStyle.Light : SystemBarsStyle.Dark, bar: SystemBarType.StatusBar });
+  /** Iconos oscuros: las barras y el inicio de sesión son claros, como en la web. */
+  private styleStatusBar(): void {
+    void SystemBars.setStyle({ style: SystemBarsStyle.Light, bar: SystemBarType.StatusBar });
   }
 }

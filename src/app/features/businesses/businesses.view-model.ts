@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { describeError } from '../../core/api-error';
 import { BusinessRepository } from '../../data/business.repository';
@@ -16,6 +16,11 @@ export class BusinessesViewModel {
   readonly businesses = signal<Business[]>([]);
   readonly loading = signal(true);
   readonly error = signal('');
+  readonly greeting = signal(greetingFor(new Date().getHours()));
+  readonly summary = computed(() => {
+    const total = this.businesses().length;
+    return total === 1 ? '1 negocio en tu cuenta' : `${total} negocios en tu cuenta`;
+  });
 
   load(): void {
     this.loading.set(true);
@@ -26,8 +31,18 @@ export class BusinessesViewModel {
     });
   }
 
-  open(business: Business): void { this.session.business.set(business); this.router.navigateByUrl('/business/inventory'); }
+  open(business: Business): void {
+    this.session.business.set(business);
+    // El restaurante abre en su punto de venta, como en la web.
+    this.router.navigateByUrl(business.type === 'Restaurant' ? '/business/pos' : '/business/inventory');
+  }
   create(): void { this.router.navigateByUrl('/businesses/new'); }
   showPermissions(): void { this.router.navigateByUrl('/permissions'); }
   logout(): void { this.alerts.disable(); this.session.close(); }
+}
+
+function greetingFor(hour: number): string {
+  if (hour < 12) return 'Buenos días';
+  if (hour < 19) return 'Buenas tardes';
+  return 'Buenas noches';
 }

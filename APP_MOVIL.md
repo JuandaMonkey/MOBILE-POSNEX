@@ -1,4 +1,4 @@
-# POSNEX Móvil 0.4.0 (versión de prueba)
+# POSNEX Móvil 0.5.0 (versión de prueba)
 
 App Android hecha con Ionic + Angular y Capacitor. Es independiente de la PWA y usa la misma API.
 
@@ -7,8 +7,11 @@ Incluye:
 - **Cuenta y negocios:** registro, inicio de sesión, alta y consulta de negocios.
 - **Inventario:** alta, consulta, edición y eliminación de productos y categorías; entradas, salidas e historial de existencias; aviso de pocas existencias.
 - **Compras a proveedores:** registrar, consultar, corregir proveedor o nota y cancelar. Al registrar suben las existencias y se actualiza el costo; al cancelar se restan.
-- **Ventas:** registrar y consultar ventas en negocios de comercio. Los restaurantes usan comandas en la web, por eso no ven esta pestaña.
+- **Ventas:** registrar y consultar ventas en negocios de comercio.
+- **Restaurante:** comanda tipo menú por mesa, pedidos de cocina (a cocina, lista, servida) y cobro en caja en efectivo, tarjeta o transferencia.
+- **Meseros:** el dueño los crea con usuario y contraseña, los pone en turno y elige si cobran en la mesa o en caja. El mesero entra con «Soy mesero» y solo ve sus comandas: crearlas, cambiarlas, servirlas y cobrarlas.
 - **Pedidos de clientes:** generar y compartir un link con el menú; ver, aceptar, rechazar, cancelar y cobrar los pedidos que llegan. El cliente pide como invitado desde la web.
+- **Cobros y entregas:** pago por transferencia (ver el comprobante, confirmarlo o rechazarlo) y la opción de pasar a recoger.
 - **Notificaciones:** aviso cuando un cliente hace un pedido. Al tocarlo se abre ese pedido.
 - **Cámara:** lectura de códigos de barras para buscar, dar de alta, comprar o vender.
 
@@ -59,10 +62,10 @@ El link para pedir usa la dirección de la web que está en la variable `Push__P
 
 La app usa la API publicada en `https://back-end-posnex-production.up.railway.app`, así que solo necesita internet.
 
-El APK no se guarda en git; se genera con los pasos de abajo o se pide al equipo. Copia `POSNEX-movil-0.4.0-prueba.apk` al celular y ábrelo, o instálalo por cable con la depuración USB activada:
+El APK no se guarda en git; se genera con los pasos de abajo o se pide al equipo. Copia `POSNEX-movil-0.5.0-prueba.apk` al celular y ábrelo, o instálalo por cable con la depuración USB activada:
 
 ```powershell
-& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r POSNEX-movil-0.4.0-prueba.apk
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r POSNEX-movil-0.5.0-prueba.apk
 ```
 
 La dirección de la API está en `src/app/core/api.config.ts`. La app solo permite conexiones HTTPS.
